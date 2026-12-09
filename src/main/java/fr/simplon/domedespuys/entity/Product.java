@@ -20,7 +20,7 @@ public class Product implements SluggerInterface {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @JsonView(ProductView.Id.class)
     private Long id;
-    @Column(nullable = false, length = 100)
+    @Column(nullable = false, length = 180)
     @JsonView(ProductView.Label.class)
     private String label;
     @Column(columnDefinition = "text")
@@ -29,7 +29,7 @@ public class Product implements SluggerInterface {
     @Column(nullable = false)
     @JsonView(ProductView.Price.class)
     private Long price;
-    @Column(nullable = false, length = 100)
+    @Column(nullable = false, length = 180)
     @JsonView(ProductView.Slug.class)
     private String slug;
     @Column(nullable = false, updatable = false)

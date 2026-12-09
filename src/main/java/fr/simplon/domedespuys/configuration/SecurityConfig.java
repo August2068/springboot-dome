@@ -35,7 +35,6 @@ import java.util.List;
 @AllArgsConstructor
 public class SecurityConfig {
 
-    private final String role = "ROLE_ADMIN";
     private final IUserService userService;
     private final PasswordEncoder passwordEncoder;
     private final JwtTokenUtil jwtTokenUtil;
@@ -64,7 +63,7 @@ public class SecurityConfig {
                         auth
                                 .requestMatchers("/swagger-ui/**","/v3/api-docs/**").permitAll()
                                 .requestMatchers( "/api/noauth/**").permitAll()
-                                .requestMatchers("/api/admin/**").hasAuthority(role)
+                                .requestMatchers("/api/admin/**").hasRole("ADMIN")
                                 .anyRequest().authenticated()
                         )
                 .exceptionHandling(e -> e.authenticationEntryPoint(

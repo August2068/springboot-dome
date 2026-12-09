@@ -24,7 +24,7 @@ public class ProductController {
 
     private final IProductService productService;
 
-    @GetMapping("/product/noauth")
+    @GetMapping("/noauth/product")
     @JsonView(ProductView.ProductListView.class)
     public List<Product> getProducts(){
         return productService.getCollection();

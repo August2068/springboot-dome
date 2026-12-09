@@ -63,10 +63,17 @@ public class User implements UserDetails {
     @NonNull
     public Collection<? extends GrantedAuthority> getAuthorities() {
         List<GrantedAuthority> authorities = new ArrayList<>();
-        List<String> roles = Collections.singletonList(getRoles());
-        roles.forEach(role -> {
-            authorities.add(new SimpleGrantedAuthority(role));
-        });
+        String cleanedRoles = getRoles()
+                .replace("[", "")
+                .replace("]", "")
+                .replace("\"", "");
+
+        for (String role : cleanedRoles.split(",")) {
+            String trimmedRole = role.trim();
+            if (!trimmedRole.isEmpty()) {
+                authorities.add(new SimpleGrantedAuthority(trimmedRole));
+            }
+        }
         return authorities;
     }
 

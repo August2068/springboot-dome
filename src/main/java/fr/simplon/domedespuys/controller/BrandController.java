@@ -21,7 +21,7 @@ public class BrandController {
 
     private final IBrandService brandService;
 
-    @GetMapping("/brand/noauth")
+    @GetMapping("/noauth/brand")
     @JsonView(BrandView.BrandListView.class)
     public List<Brand> getBrands(){
         return brandService.getCollection();
@@ -35,14 +35,14 @@ public class BrandController {
     // getBrandBySlug saute on n'en a pas besoin, je conserve juste pour le commentaire du dessous
     // mettre /slug/{slug} avant /{id} comme ça il essaye pas de prendre /slug/{slug} en id et si on a pas /slug dans la route alors il regarde id
 
-    @GetMapping("/brand/noauth/{id}")
+    @GetMapping("/noauth/brand/{id}")
     @JsonView(BrandView.BrandDetailView.class)
     public Brand getBrandById(@PathVariable String id){
         return brandService.getById(id);
     }
 
     @PostMapping("/admin/brand")
-    @ResponseStatus(HttpStatus.CREATED)
+    /*@ResponseStatus(HttpStatus.CREATED)*/
     @JsonView(BrandView.BrandDetailView.class)
     public Brand createBrand(@Valid @RequestBody BrandDTO dto){
         return brandService.create(dto);

@@ -17,13 +17,13 @@ public class Brand implements SluggerInterface {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     @JsonView(BrandView.Id.class)
     private Long id;
-    @Column(nullable = false, length = 50)
+    @Column(nullable = false, length = 180)
     @JsonView(BrandView.Label.class)
     private String label;
     @Column(columnDefinition = "TEXT")
     @JsonView(BrandView.Logo.class)
     private String logo;
-    @Column(nullable = false, length = 50)
+    @Column(nullable = false, length = 180)
     @JsonView(BrandView.Slug.class)
     private String slug;
     @OneToMany(mappedBy = "brand", orphanRemoval = true)

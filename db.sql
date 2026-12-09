@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : mariadb
--- Généré le : mar. 08 déc. 2026 à 14:39
+-- Généré le : mer. 09 déc. 2026 à 15:15
 -- Version du serveur : 13.0.2-MariaDB-ubu2604
 -- Version de PHP : 8.3.36
 
@@ -32,8 +32,8 @@ CREATE TABLE `address` (
   `id` bigint(20) NOT NULL,
   `user_id` bigint(20) NOT NULL,
   `phone` varchar(20) DEFAULT NULL,
-  `first_name` varchar(80) NOT NULL,
-  `last_name` varchar(80) NOT NULL,
+  `firstname` varchar(80) NOT NULL,
+  `lastname` varchar(80) NOT NULL,
   `city` varchar(255) NOT NULL,
   `country` varchar(255) NOT NULL,
   `extra_line` varchar(255) DEFAULT NULL,
@@ -45,7 +45,7 @@ CREATE TABLE `address` (
 -- Déchargement des données de la table `address`
 --
 
-INSERT INTO `address` (`created_at`, `id`, `user_id`, `phone`, `first_name`, `last_name`, `city`, `country`, `extra_line`, `line`, `zip_code`) VALUES
+INSERT INTO `address` (`created_at`, `id`, `user_id`, `phone`, `firstname`, `lastname`, `city`, `country`, `extra_line`, `line`, `zip_code`) VALUES
 ('2026-12-07 14:13:32.780602', 1, 48, '+33 387420870', 'Mathilde', 'Leclercq', 'Le Havre', 'France', NULL, '97 Avenue de Paris', '06925'),
 ('2026-12-07 14:13:32.797266', 2, 73, '0144030145', 'Clara', 'Rey', 'Colombes', 'France', '2741', '127 Boulevard Zadkine', '57113'),
 ('2026-12-07 14:13:32.803404', 3, 56, '05 55 98 74 57', 'Enzo', 'Rodriguez', 'Montauban', 'France', '78', '87 Quai de Caumartin', '09201'),
@@ -416,8 +416,8 @@ CREATE TABLE `brand` (
 
 INSERT INTO `brand` (`id`, `label`, `slug`, `logo`) VALUES
 (1, 'Schmitt EURL', 'schmitt-eurl', 'https://pigment.github.io/fake-logos/logos/medium/color/5.png'),
-(2, 'Hubert et Martin', 'hubert-et-martin', 'https://pigment.github.io/fake-logos/logos/medium/color/5.png'),
-(3, 'Leroux et Louis', 'leroux-et-louis', 'https://pigment.github.io/fake-logos/logos/medium/color/2.png'),
+(2, 'MAISMERDE tu vas marcher oui ou merde', 'maismerde-tu-vas-marcher-oui-ou-merde', 'maispourquoi'),
+(3, 'MAISMERDE', 'maismerde', 'maispourquoi'),
 (4, 'Leclerc SARL', 'leclerc-sarl', 'https://pigment.github.io/fake-logos/logos/medium/color/3.png'),
 (5, 'Brun SCOP', 'brun-scop', 'https://pigment.github.io/fake-logos/logos/medium/color/13.png'),
 (6, 'Vasseur et Guyot', 'vasseur-et-guyot', 'https://pigment.github.io/fake-logos/logos/medium/color/2.png'),
@@ -464,7 +464,8 @@ INSERT INTO `brand` (`id`, `label`, `slug`, `logo`) VALUES
 (47, 'Joly SARL', 'joly-sarl', 'https://pigment.github.io/fake-logos/logos/medium/color/3.png'),
 (48, 'Julien et Dupont', 'julien-et-dupont', 'https://pigment.github.io/fake-logos/logos/medium/color/6.png'),
 (49, 'Da silva EI', 'da-silva-ei', 'https://pigment.github.io/fake-logos/logos/medium/color/5.png'),
-(50, 'Leroux et Schmitt', 'leroux-et-schmitt', 'https://pigment.github.io/fake-logos/logos/medium/color/13.png');
+(50, 'Leroux et Schmitt', 'leroux-et-schmitt', 'https://pigment.github.io/fake-logos/logos/medium/color/13.png'),
+(51, 'MAISMERDE pouruqojflzebflze', 'maismerde-pouruqojflzebflze', 'maispourquoi');
 
 -- --------------------------------------------------------
 
@@ -1396,7 +1397,7 @@ INSERT INTO `image` (`is_default`, `id`, `product_id`, `extension`, `path`) VALU
 --
 
 CREATE TABLE `product` (
-  `price` int(11) DEFAULT NULL,
+  `price` bigint(20) DEFAULT NULL,
   `brand_id` bigint(20) NOT NULL,
   `created_at` datetime(6) NOT NULL,
   `id` bigint(20) NOT NULL,
@@ -3797,7 +3798,7 @@ ALTER TABLE `address`
 -- AUTO_INCREMENT pour la table `brand`
 --
 ALTER TABLE `brand`
-  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=51;
+  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=52;
 
 --
 -- AUTO_INCREMENT pour la table `image`
