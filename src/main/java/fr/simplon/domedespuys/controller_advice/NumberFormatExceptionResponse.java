@@ -14,7 +14,7 @@ public class NumberFormatExceptionResponse {
     @ExceptionHandler(NumberFormatException.class)
     public ExceptionResponse getResponse(NumberFormatException e){
         return new ExceptionResponse(
-                "La requête n'a pas été correctement formatée",
+                e.getMessage(),
                 HttpStatus.BAD_REQUEST.value(),
                 HttpStatus.BAD_REQUEST.name()
         );

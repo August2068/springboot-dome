@@ -13,7 +13,7 @@ import java.util.List;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class Brand {
+public class Brand implements SluggerInterface {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     @JsonView(BrandView.Id.class)
     private Long id;
@@ -29,4 +29,9 @@ public class Brand {
     @OneToMany(mappedBy = "brand", orphanRemoval = true)
     @JsonView(BrandView.Products.class)
     private List<Product> products;
+
+    @Override
+    public String getField() {
+        return label;
+    }
 }

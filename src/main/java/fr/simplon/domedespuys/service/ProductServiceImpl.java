@@ -8,13 +8,11 @@ import fr.simplon.domedespuys.repository.ProductRepository;
 import fr.simplon.domedespuys.service.interfaces.IBrandService;
 import fr.simplon.domedespuys.service.interfaces.IImageService;
 import fr.simplon.domedespuys.service.interfaces.IProductService;
-import fr.simplon.domedespuys.utils.Slugger;
 import lombok.AllArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -24,7 +22,6 @@ public class ProductServiceImpl implements IProductService {
     private ProductRepository productRepository;
     private IBrandService brandService;
     private IImageService imageService;
-    private Slugger slugger;
 
     @Override
     public List<Product> getCollection() {
@@ -74,7 +71,6 @@ public class ProductServiceImpl implements IProductService {
         product.setLabel(dto.label);
         product.setDescription(dto.description);
         product.setPrice(dto.price);
-        product.setSlug(slugger.slugify(dto.label));
         productRepository.saveAndFlush(product);
     }
 
@@ -82,7 +78,6 @@ public class ProductServiceImpl implements IProductService {
         product.setLabel(dto.label);
         product.setDescription(dto.description);
         product.setPrice(dto.price);
-        product.setSlug(slugger.slugify(dto.label));
         product.setBrand(brandService.getById(dto.brandId));
         productRepository.saveAndFlush(product);
     }

@@ -43,6 +43,7 @@ public class Address {
     @JsonView(AddressView.CreatedAt.class)
     @CreationTimestamp
     private LocalDateTime createdAt;
+
     @ManyToOne(optional = false)
     @JoinColumn(nullable = false)
     @JsonView(AddressView.User.class)

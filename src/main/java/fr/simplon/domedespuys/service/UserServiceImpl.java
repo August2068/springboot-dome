@@ -6,7 +6,11 @@ import fr.simplon.domedespuys.entity.User;
 import fr.simplon.domedespuys.repository.UserRepository;
 import fr.simplon.domedespuys.service.interfaces.IUserService;
 import lombok.AllArgsConstructor;
+import lombok.NonNull;
 import org.apache.commons.codec.digest.DigestUtils;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -16,12 +20,14 @@ import java.time.LocalDateTime;
 public class UserServiceImpl implements IUserService {
 
     private UserRepository userRepository;
+    private BCryptPasswordEncoder passwordEncoder;
 
     @Override
     public User create(UserPostDTO dto) {
         User user = new User();
+        user.setRoles("[\"ROLE_USER\"]");
         user.setEmail(dto.email);
-        user.setPassword(dto.password);
+        user.setPassword(passwordEncoder.encode(dto.password));
         user.setFirstname(dto.firsName);
         user.setLastname(dto.lastName);
         userRepository.saveAndFlush(user);
@@ -60,7 +66,23 @@ public class UserServiceImpl implements IUserService {
         return user;
     }
 
+    @Override
+    @NonNull
+    public UserDetails loadUserByUsername(@NonNull String email){
+        User user;
+        try {
+            Long id = Long.valueOf(email);
+            user = userRepository.findById(id).orElseThrow(() -> new
+                    UsernameNotFoundException(email));
+        } catch (Exception e) {
+            user = userRepository.findByEmail(email).orElseThrow(() -> new
+                    UsernameNotFoundException(email));
+        }
+        return user;
+    }
+
     private String hashThis(String ogString){
         return DigestUtils.sha256Hex(ogString).substring(0,49);
     }
+
 }

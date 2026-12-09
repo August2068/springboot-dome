@@ -2,13 +2,13 @@ package fr.simplon.domedespuys.service;
 
 import fr.simplon.domedespuys.dto.AddressDTO;
 import fr.simplon.domedespuys.entity.Address;
+import fr.simplon.domedespuys.entity.User;
 import fr.simplon.domedespuys.repository.AddressRepository;
 import fr.simplon.domedespuys.service.interfaces.IAddressService;
 import fr.simplon.domedespuys.service.interfaces.IUserService;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDateTime;
 
 @Service
 @AllArgsConstructor
@@ -18,9 +18,9 @@ public class AddressServiceImpl implements IAddressService {
     private IUserService userService;
 
     @Override
-    public Address create(AddressDTO dto) {
+    public Address create(AddressDTO dto, User user) {
         Address address = new Address();
-        address.setUser(userService.getById("1"));
+        address.setUser(user);
         dtoToObject(dto, address);
         return address;
     }

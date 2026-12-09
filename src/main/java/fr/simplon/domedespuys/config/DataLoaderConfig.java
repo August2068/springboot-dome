@@ -7,6 +7,7 @@ import fr.simplon.domedespuys.utils.Slugger;
 import lombok.AllArgsConstructor;
 import lombok.NonNull;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDate;
@@ -24,6 +25,7 @@ public class DataLoaderConfig implements CommandLineRunner {
     private ImageRepository imageRepository;
     private PurchaseRepository purchaseRepository;
     private PurchaseProductRepository purchaseProductRepository;
+    private BCryptPasswordEncoder passwordEncoder;
 
     @Override
     // @Transactional
@@ -50,11 +52,19 @@ public class DataLoaderConfig implements CommandLineRunner {
                 user.setLastname(faker.name().lastName());
                 String email = user.getLastname()+"."+user.getFirstname()+"@"+faker.internet().domainName();
                 user.setEmail(email);
-                user.setPassword(faker.internet().password(12, 20));
+                user.setPassword(passwordEncoder.encode("oskour"));
                 if(hasProbability(2,3)){
                     user.setPhone(faker.phoneNumber().phoneNumber());
                 }
                 LocalDateTime localDate = new java.sql.Date(faker.date().birthday(0,5).getTime()).toLocalDate().atTime(0,0);
+                String role = "[\"ROLE_USER\"]";
+                if (i == 1) {
+                    role = "[\"ROLE_USER\", \"ROLE_ADMIN\"]";
+                    user.setFirstname("Admin");
+                    user.setLastname("Admin");
+                    user.setEmail("admin@domedespuys.fr");
+                }
+                user.setRoles(role);
                 user.setCreatedAt(localDate);
                 userRepository.save(user);
             }

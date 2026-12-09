@@ -16,12 +16,12 @@ import java.util.List;
 // Rest => appelle le serializer jackson pour retourner du json
 // Controller pour que ce soit injectable et que springboot sache ou redigirer les reqêtes http
 @RestController
-@RequestMapping("/api/brand")
+@RequestMapping("/api")
 public class BrandController {
 
     private final IBrandService brandService;
 
-    @GetMapping
+    @GetMapping("/brand/noauth")
     @JsonView(BrandView.BrandListView.class)
     public List<Brand> getBrands(){
         return brandService.getCollection();
@@ -35,26 +35,26 @@ public class BrandController {
     // getBrandBySlug saute on n'en a pas besoin, je conserve juste pour le commentaire du dessous
     // mettre /slug/{slug} avant /{id} comme ça il essaye pas de prendre /slug/{slug} en id et si on a pas /slug dans la route alors il regarde id
 
-    @GetMapping("/{id}")
+    @GetMapping("/brand/noauth/{id}")
     @JsonView(BrandView.BrandDetailView.class)
     public Brand getBrandById(@PathVariable String id){
         return brandService.getById(id);
     }
 
-    @PostMapping
+    @PostMapping("/admin/brand")
     @ResponseStatus(HttpStatus.CREATED)
     @JsonView(BrandView.BrandDetailView.class)
     public Brand createBrand(@Valid @RequestBody BrandDTO dto){
         return brandService.create(dto);
     }
 
-    @PutMapping("/{id}")
+    @PutMapping("/admin/brand/{id}")
     @JsonView(BrandView.BrandDetailView.class)
     public Brand updateBrand(@PathVariable String id, @Valid @RequestBody BrandDTO dto){
         return brandService.update(id, dto);
     }
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping("/admin/brand/{id}")
     public boolean deleteBrand(@PathVariable String id){
         return brandService.delete(id);
     }

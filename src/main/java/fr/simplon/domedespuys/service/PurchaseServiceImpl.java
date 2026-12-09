@@ -30,14 +30,13 @@ public class PurchaseServiceImpl implements IPurchaseService {
     private IPurchaseProductService purchaseProductService;
 
     @Override
-    public List<Purchase> getCollection() {
-        return purchaseRepository.findAll();
+    public List<Purchase> getCollection(User user) {
+        return purchaseRepository.findAllByUser(user);
     }
 
     @Override
-    public Purchase create(PurchasePostDTO dto) {
+    public Purchase create(PurchasePostDTO dto, User user) {
         Purchase purchase = new Purchase();
-        User user = userService.getById("1");
         purchase.setUser(user);
         purchase.setStatus(EnumPurchaseStatus.PENDING.getValue());
         Address address = addressService.getById(dto.addressId);

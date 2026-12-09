@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @AllArgsConstructor
 @RestController
-@RequestMapping("/api/image")
+@RequestMapping("/api/admin/image")
 public class ImageController {
     private final IImageService imageService;
 

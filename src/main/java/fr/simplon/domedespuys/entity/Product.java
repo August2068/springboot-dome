@@ -15,7 +15,7 @@ import java.util.List;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class Product {
+public class Product implements SluggerInterface {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @JsonView(ProductView.Id.class)
@@ -59,5 +59,10 @@ public class Product {
 
     public void addImage(Image image){
         images.add(image);
+    }
+
+    @Override
+    public String getField() {
+        return label;
     }
 }

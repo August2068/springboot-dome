@@ -6,8 +6,8 @@ import fr.simplon.domedespuys.entity.Purchase;
 
 public interface IPurchaseService extends
         IGetItem<Purchase>,
-        ICollection<Purchase>,
-        ICreate<Purchase, PurchasePostDTO>,
+        ICollectionFromUser<Purchase>,
+        ICreateForUser<Purchase, PurchasePostDTO>,
         IUpdate<Purchase, PurchasePutDTO>
 {
 }
