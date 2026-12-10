@@ -6,4 +6,6 @@ public class ImageView {
     public interface Extension {}
     public interface IsDefault {}
     public interface Product {}
+    public interface Url {}
+    public interface imageDetails extends Id, Path, Url, Extension, IsDefault, Product, ProductView.Label, ProductView.Description {}
 }

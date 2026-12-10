@@ -1,6 +1,7 @@
 package fr.simplon.domedespuys.controller;
 
 import com.fasterxml.jackson.annotation.JsonView;
+import fr.simplon.domedespuys.dto.PageResponse;
 import fr.simplon.domedespuys.dto.ProductPostDTO;
 import fr.simplon.domedespuys.dto.ProductPutDTO;
 import fr.simplon.domedespuys.entity.Product;
@@ -12,6 +13,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
+import org.springframework.data.web.PagedModel;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -32,14 +34,14 @@ public class ProductController {
 
     @GetMapping("/noauth/product/all")
     @JsonView(ProductView.ProductListView.class)
-    public Page<Product> getProductsPagination(
+    public PageResponse<Product> getProductsPagination(
             @PageableDefault(
-                    size = 10, // nb Element par page
-                    sort = { "label" }, // order by
-                    direction = Sort.Direction.DESC
+                    size = 10,// nb Element par page
+                    sort = "label", // order by
+                    direction = Sort.Direction.ASC
             ) Pageable pageable
     ){
-        return productService.getCollectionPage(pageable);
+        return PageResponse.of(productService.getCollectionPage(pageable));
     }
 
     @GetMapping("/noauth/product/label/{label}")

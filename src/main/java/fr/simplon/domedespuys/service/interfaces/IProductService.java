@@ -3,6 +3,7 @@ package fr.simplon.domedespuys.service.interfaces;
 import fr.simplon.domedespuys.dto.ProductPostDTO;
 import fr.simplon.domedespuys.dto.ProductPutDTO;
 import fr.simplon.domedespuys.entity.Product;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
 
